@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="site-header">
+      <div class="header-top">
+        <div class="logo nova-logo" data-page-link="home">
+            <div class="logo-mark">
+                <div class="logo-core">N</div>
+                <span class="orbit orbit-1"></span>
+                <span class="orbit orbit-2"></span>
+                <span class="spark spark-1"></span>
+                <span class="spark spark-2"></span>
+            </div>
+
+            <div class="logo-text">
+                <h1>NOVA</h1>
+                <p>Shine. Move. Grow.</p>
+            </div>
+        </div>
+
+        <div class="header-search">
+            <div class="global-search-box">
+                <input type="text" id="globalSearch" placeholder="Tìm sản phẩm, danh mục..." autocomplete="off" />
+                <div id="globalSearchResults" class="global-search-results hidden"></div>
+            </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn" data-page-link="account">👤 <span>Tài khoản</span></button>
+          <button class="icon-btn" data-page-link="account">❤️ <span id="favoriteCount">0</span></button>
+          <button class="icon-btn" data-page-link="account">🛒 <span id="cartCount">0</span></button>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <button class="nav-btn active" data-page="home">Trang chủ</button>
+        <button class="nav-btn" data-page="products">Sản phẩm</button>
+        <button class="nav-btn" data-page="about">Giới thiệu</button>
+        <button class="nav-btn" data-page="account">Tài khoản</button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- HOME -->
+      <section id="homePage" class="page active">
+        <section class="hero-banner">
+            <div class="banner-slider" id="bannerSlider">
+                <div class="banner-slide active">
+                <span class="hero-tag">Ưu đãi nổi bật</span>
+                <h2>🔥 Giảm 15% cho đơn hàng trên 1.000.000đ</h2>
+                <p>Mua sắm dễ dàng với giao diện hiện đại, sản phẩm rõ ràng và thao tác nhanh.</p>
+                <button class="primary-btn" data-page-link="products">Mua ngay</button>
+                </div>
+
+                <div class="banner-slide">
+                <span class="hero-tag">Ưu đãi lớn</span>
+                <h2>💸 Giảm 25% cho đơn hàng trên 5.000.000đ</h2>
+                <p>Áp dụng cho nhiều dòng sản phẩm nổi bật trong cửa hàng demo của bạn.</p>
+                <button class="primary-btn" data-page-link="products">Xem sản phẩm</button>
+                </div>
+
+                <div class="banner-slide">
+                <span class="hero-tag">Dịch vụ</span>
+                <h2>🚚 Miễn phí vận chuyển cho khách hàng hôm nay</h2>
+                <p>Thiết kế tối giản, màu sắc hiện đại, trải nghiệm giống website thương mại điện tử thật.</p>
+                <button class="primary-btn" data-page-link="about">Khám phá thêm</button>
+                </div>
+            </div>
+
+            <div class="banner-controls">
+                <button id="prevSlide">‹</button>
+                <button id="nextSlide">›</button>
+            </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-title-row">
+            <h2>Danh mục nổi bật</h2>
+          </div>
+          <div class="category-grid">
+            <div class="category-card" data-category="Phụ kiện">
+              <span>🎧</span>
+              <h3>Phụ kiện</h3>
+              <p>Thiết bị nhỏ gọn, tiện lợi</p>
+            </div>
+            <div class="category-card" data-category="Thiết bị">
+              <span>⌨️</span>
+              <h3>Thiết bị</h3>
+              <p>Các sản phẩm công nghệ phổ biến</p>
+            </div>
+            <div class="category-card" data-category="Gaming">
+              <span>🖱️</span>
+              <h3>Gaming</h3>
+              <p>Phong cách hiện đại, cá tính</p>
+            </div>
+            <div class="category-card" data-category="Văn phòng">
+              <span>💼</span>
+              <h3>Văn phòng</h3>
+              <p>Đơn giản, tinh gọn, hiệu quả</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-title-row">
+            <h2>Sản phẩm nổi bật</h2>
+            <button class="view-all-btn" data-page-link="products">Xem tất cả</button>
+          </div>
+          <div id="featuredProducts" class="products-grid"></div>
+        </section>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section id="productsPage" class="page">
+        <section class="section-block">
+
+         <div class="products-layout">
+            <aside class="product-sidebar">
+
+                <!-- FILTER -->
+                <div class="sidebar-box">
+                    <h3>🔎 Bộ lọc nhanh</h3>
+
+                    <label for="searchInput">Tìm kiếm sản phẩm</label>
+                    <input type="text" id="searchInput" placeholder="Nhập tên sản phẩm..." />
+
+                    <label for="categoryFilter">Danh mục</label>
+                    <select id="categoryFilter">
+                        <option value="all">Tất cả</option>
+                        <option value="Phụ kiện">Phụ kiện</option>
+                        <option value="Thiết bị">Thiết bị</option>
+                        <option value="Gaming">Gaming</option>
+                        <option value="Văn phòng">Văn phòng</option>
+                    </select>
+
+                    <label for="sortFilter">Sắp xếp</label>
+                    <select id="sortFilter">
+                        <option value="default">Mặc định</option>
+                        <option value="priceAsc">Giá tăng dần</option>
+                        <option value="priceDesc">Giá giảm dần</option>
+                        <option value="nameAsc">Tên A-Z</option>
+                    </select>
+                </div>
+
+            </aside>
+
+            <div class="product-content">
+                <div id="productsList" class="products-grid"></div>
+            </div>
+         </div>
+        </section>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="aboutPage" class="page">
+  <section class="about-hero">
+    <div class="about-hero-content">
+      <span class="hero-tag dark">Về Nova Shop</span>
+      <h2>Nền tảng mua sắm công nghệ hiện đại, trực quan và thân thiện với người dùng</h2>
+      <p>
+        Nova Shop là website thương mại điện tử được xây dựng theo phong cách hiện đại,
+        tập trung vào trải nghiệm mua sắm đơn giản, rõ ràng và dễ thao tác. Người dùng có thể
+        khám phá sản phẩm, xem thông tin chi tiết, thêm vào yêu thích, thêm vào giỏ hàng và
+        quản lý tài khoản cá nhân trong cùng một không gian trực quan.
+      </p>
+
+      <div class="about-hero-actions">
+        <button class="primary-btn" data-page-link="products">Khám phá sản phẩm</button>
+        <button class="outline-btn" data-page-link="account">Xem tài khoản</button>
+      </div>
+    </div>
+
+    <div class="about-hero-visual">
+      <div class="about-glass-card">
+        <span>🚀 Mua sắm hiện đại</span>
+        <strong>UI trực quan, thao tác nhanh</strong>
+      </div>
+      <div class="about-glass-card">
+        <span>🛍️ Danh mục đa dạng</span>
+        <strong>Phụ kiện, thiết bị, gaming, văn phòng</strong>
+      </div>
+      <div class="about-glass-card">
+        <span>💜 Trải nghiệm cá nhân</span>
+        <strong>Yêu thích, giỏ hàng, tài khoản riêng</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-stats">
+    <div class="about-stat-card">
+      <h3>40+</h3>
+      <p>Sản phẩm demo</p>
+    </div>
+    <div class="about-stat-card">
+      <h3>4</h3>
+      <p>Danh mục chính</p>
+    </div>
+    <div class="about-stat-card">
+      <h3>100%</h3>
+      <p>Tập trung trải nghiệm người dùng</p>
+    </div>
+    <div class="about-stat-card">
+      <h3>24/7</h3>
+      <p>Khả năng mở rộng và phát triển</p>
+    </div>
+  </section>
+
+  <section class="about-feature-grid">
+    <div class="about-feature-card feature-large">
+      <h3>Nova Shop mang đến điều gì?</h3>
+      <p>
+        Nova Shop được định hướng như một mô hình website bán hàng trực tuyến thực thụ,
+        nơi người dùng có thể tìm kiếm sản phẩm, xem thông tin rõ ràng và thao tác nhanh chóng
+        trên giao diện được tối ưu theo hướng hiện đại.
+      </p>
+      <ul class="about-check-list">
+        <li>Giao diện dễ nhìn, bố cục rõ ràng</li>
+        <li>Sản phẩm có hình ảnh, tên, mô tả và giá bán cụ thể</li>
+        <li>Khu vực nổi bật giúp người dùng dễ khám phá</li>
+        <li>Thiết kế phù hợp desktop và mobile cơ bản</li>
+      </ul>
+    </div>
+
+    <div class="about-feature-card">
+      <div class="feature-icon">🔎</div>
+      <h3>Tìm kiếm và khám phá</h3>
+      <p>
+        Người dùng có thể nhanh chóng tra cứu sản phẩm theo tên hoặc danh mục để tiếp cận đúng nhu cầu.
+      </p>
+    </div>
+
+    <div class="about-feature-card">
+      <div class="feature-icon">❤️</div>
+      <h3>Cá nhân hóa trải nghiệm</h3>
+      <p>
+        Danh sách yêu thích và giỏ hàng giúp hành trình mua sắm trở nên thuận tiện và gần gũi hơn.
+      </p>
+    </div>
+
+    <div class="about-feature-card">
+      <div class="feature-icon">💬</div>
+      <h3>Tương tác trực tiếp</h3>
+      <p>
+        Tính năng bình luận cho phép người dùng đưa ra nhận xét và làm giao diện sinh động hơn.
+      </p>
+    </div>
+
+    <div class="about-feature-card">
+      <div class="feature-icon">🔐</div>
+      <h3>Tài khoản người dùng</h3>
+      <p>
+        Khu vực tài khoản hỗ trợ đăng nhập, đăng ký và lưu lại trải nghiệm cá nhân trong quá trình sử dụng.
+      </p>
+    </div>
+  </section>
+
+  <section class="about-columns">
+    <div class="about-panel">
+      <h3>Chức năng hiện có</h3>
+      <ul class="about-list modern">
+        <li>Trang chủ với banner ưu đãi</li>
+        <li>Khu vực danh mục nổi bật</li>
+        <li>Sản phẩm nổi bật theo từng nhóm</li>
+        <li>Trang sản phẩm với bộ lọc và sắp xếp</li>
+        <li>Xem chi tiết sản phẩm bằng modal</li>
+        <li>Thêm yêu thích và giỏ hàng</li>
+        <li>Đăng nhập, đăng ký, đăng xuất</li>
+        <li>Bình luận trực tiếp trên sản phẩm</li>
+      </ul>
+    </div>
+
+    <div class="about-panel">
+      <h3>Định hướng phát triển</h3>
+      <div class="about-roadmap">
+        <div class="roadmap-item">
+          <span class="roadmap-dot"></span>
+          <div>
+            <strong>Giai đoạn 1</strong>
+            <p>Hoàn thiện giao diện thương mại điện tử trực quan và hiện đại.</p>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <span class="roadmap-dot"></span>
+          <div>
+            <strong>Giai đoạn 2</strong>
+            <p>Tích hợp backend, cơ sở dữ liệu và quản lý tài khoản thực tế.</p>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <span class="roadmap-dot"></span>
+          <div>
+            <strong>Giai đoạn 3</strong>
+            <p>Mở rộng thanh toán, đơn hàng, tồn kho, đánh giá sao và quản trị admin.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+      </section>
+
+      <section id="accountPage" class="page">
+            <div class="account-layout">
+                <div class="account-main">
+                <div class="account-card">
+                    <h2>Tài khoản người dùng</h2>
+
+                    <div id="authSection">
+                    <div class="auth-tabs">
+                        <button class="tab-btn active" data-tab="login">Đăng nhập</button>
+                        <button class="tab-btn" data-tab="register">Đăng ký</button>
+                    </div>
+
+                    <div id="loginTab" class="tab-content active">
+                        <input type="email" id="loginEmail" placeholder="Email" />
+                        <input type="password" id="loginPassword" placeholder="Mật khẩu" />
+                        <button class="primary-btn full-btn" id="loginBtn">Đăng nhập</button>
+                        <p class="demo-note">Tài khoản demo: demo@gmail.com / 123456</p>
+                    </div>
+
+                    <div id="registerTab" class="tab-content">
+                        <input type="text" id="registerName" placeholder="Họ và tên" />
+                        <input type="email" id="registerEmail" placeholder="Email" />
+                        <input type="password" id="registerPassword" placeholder="Mật khẩu" />
+                        <button class="primary-btn full-btn" id="registerBtn">Đăng ký</button>
+                    </div>
+                    </div>
+
+                    <div id="profileSection" class="profile-section hidden">
+                    <div class="profile-box">
+                        <p>Họ và tên</p>
+                        <h3 id="profileName"></h3>
+                    </div>
+                    <div class="profile-box">
+                        <p>Email</p>
+                        <h3 id="profileEmail"></h3>
+                    </div>
+                    <button class="danger-btn full-btn" id="logoutBtn">Đăng xuất</button>
+                    </div>
+                </div>
+                </div>
+
+                <div class="account-side">
+                <div class="account-card">
+                    <div class="account-title-row">
+                    <h2>Sản phẩm yêu thích</h2>
+                    <span class="count-badge" id="favoriteBadge">0</span>
+                    </div>
+                    <div id="favoritesList" class="mini-list"></div>
+                </div>
+
+                <div class="account-card">
+                    <div class="account-title-row">
+                    <h2>Giỏ hàng</h2>
+                    <span class="count-badge" id="cartBadge">0</span>
+                    </div>
+                    <div id="cartList" class="mini-list"></div>
+                    <div class="cart-total">
+                    <p>Tổng tiền</p>
+                    <h3 id="cartTotal">0đ</h3>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+    </main>
+  </div>
+
+  <div id="productModal" class="modal hidden">
+    <div class="modal-overlay" id="closeModalOverlay"></div>
+    <div class="modal-dialog">
+      <button class="close-btn" id="closeModalBtn">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
